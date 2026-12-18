@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from flask import Flask, jsonify, request
 
@@ -18,6 +19,14 @@ def list_students():
     rows = conn.execute("SELECT id, name, email FROM students").fetchall()
     conn.close()
     return jsonify([dict(r) for r in rows])
+
+def format_name(name):
+    return name.strip().title()
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok", "service": "studentportal"})
 
 
 if __name__ == "__main__":
