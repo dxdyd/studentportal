@@ -3,7 +3,7 @@ import sqlite3
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "")
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 DB_PATH = "students.db"
 
 
