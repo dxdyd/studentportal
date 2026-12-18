@@ -19,6 +19,16 @@ def list_students():
     conn.close()
     return jsonify([dict(r) for r in rows])
 
+@app.route("/students/search", methods=["GET"])
+def search_students():
+    """Search students by name."""
+    name = request.args.get("name", "")
+    conn = get_db()
+    query = f"SELECT id, name, email FROM students WHERE name = '{name}'"
+    rows = conn.execute(query).fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
 
 if __name__ == "__main__":
     app.run(debug=True)
